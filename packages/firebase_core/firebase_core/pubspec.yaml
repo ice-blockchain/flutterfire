@@ -16,8 +16,14 @@ environment:
   flutter: '>=3.3.0'
 
 dependencies:
-  firebase_core_platform_interface: ^5.4.0
-  firebase_core_web: ^2.22.0
+  firebase_core_platform_interface:
+    git:
+      url: https://github.com/ice-blockchain/flutterfire.git
+      path: packages/firebase_core/firebase_core_platform_interface
+  firebase_core_web:
+    git:
+      url: https://github.com/ice-blockchain/flutterfire.git
+      path: packages/firebase_core/firebase_core_web
   flutter:
     sdk: flutter
   meta: ^1.8.0
