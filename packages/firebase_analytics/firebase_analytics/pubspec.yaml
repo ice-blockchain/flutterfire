@@ -19,10 +19,22 @@ environment:
   flutter: '>=3.3.0'
 
 dependencies:
-  firebase_analytics_platform_interface: ^4.3.5
-  firebase_analytics_web: ^0.5.10+11
-  firebase_core: ^3.13.0
-  firebase_core_platform_interface: ^5.3.1
+  firebase_analytics_platform_interface:
+    git:
+      url: https://github.com/ice-blockchain/flutterfire.git
+      path: packages/firebase_analytics/firebase_analytics_platform_interface
+  firebase_analytics_web:
+    git:
+      url: https://github.com/ice-blockchain/flutterfire.git
+      path: packages/firebase_analytics/firebase_analytics_web
+  firebase_core:
+    git:
+      url: https://github.com/ice-blockchain/flutterfire.git
+      path: packages/firebase_core/firebase_core
+  firebase_core_platform_interface:
+    git:
+      url: https://github.com/ice-blockchain/flutterfire.git
+      path: packages/firebase_core/firebase_core_platform_interface
   flutter:
     sdk: flutter
 
