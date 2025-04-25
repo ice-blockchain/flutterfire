@@ -207,6 +207,21 @@ class MethodChannelFirebaseMessaging extends FirebaseMessagingPlatform {
   }
 
   @override
+  Future<void> registerForRemoteNotifications() async {
+    if (defaultTargetPlatform != TargetPlatform.iOS &&
+        defaultTargetPlatform != TargetPlatform.macOS) {
+      return;
+    }
+
+    try {
+      await channel
+          .invokeMapMethod('Messaging#registerForRemoteNotifications', {'appName': app.name});
+    } catch (e, stack) {
+      convertPlatformException(e, stack);
+    }
+  }
+
+  @override
   Future<void> deleteToken() async {
     await _APNSTokenCheck();
 

@@ -127,7 +127,8 @@ NSString *const kMessagingPresentationOptionsUserDefaults =
   if ([@"Messaging#getInitialMessage" isEqualToString:call.method]) {
     _initialNotificationResult = methodCallResult;
     [self initialNotificationCallback];
-
+  } else if ([@"Messaging#registerForRemoteNotifications" isEqualToString:call.method]) {
+    [self messagingRegisterForRemoteNotifications:call.arguments withMethodCallResult:methodCallResult];
   } else if ([@"Messaging#deleteToken" isEqualToString:call.method]) {
     [self messagingDeleteToken:call.arguments withMethodCallResult:methodCallResult];
   } else if ([@"Messaging#getAPNSToken" isEqualToString:call.method]) {
@@ -682,6 +683,12 @@ NSString *const kMessagingPresentationOptionsUserDefaults =
       result.success(nil);
     }
   }];
+}
+
+- (void)messagingRegisterForRemoteNotifications:(id)arguments
+        withMethodCallResult:(FLTFirebaseMethodCallResult *)result {
+  [[UIApplication sharedApplication] registerForRemoteNotifications];
+  result.success(nil);
 }
 
 #pragma mark - FLTFirebasePlugin

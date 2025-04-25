@@ -157,6 +157,13 @@ abstract class FirebaseMessagingPlatform extends PlatformInterface {
         'registerBackgroundMessageHandler() is not implemented');
   }
 
+  /// On iOS/MacOS registers to receive remote notifications through Apple Push Notification service.
+  ///
+  /// Has no effect on Android & web.
+  Future<void> registerForRemoteNotifications() {
+    throw UnimplementedError('registerForRemoteNotifications() is not implemented');
+  }
+
   /// Removes access to an FCM token previously authorized with optional [senderId].
   ///
   /// Messages sent by the server to this token will fail.

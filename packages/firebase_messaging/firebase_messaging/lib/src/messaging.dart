@@ -94,6 +94,13 @@ class FirebaseMessaging extends FirebasePluginPlatform {
     return _delegate.getInitialMessage();
   }
 
+  /// On iOS/MacOS registers to receive remote notifications through Apple Push Notification service.
+  ///
+  /// Has no effect on Android & web.
+  Future<void> registerForRemoteNotifications() {
+    return _delegate.registerForRemoteNotifications();
+  }
+
   /// Removes access to an FCM token previously authorized.
   ///
   /// Messages sent by the server to this token will fail.
